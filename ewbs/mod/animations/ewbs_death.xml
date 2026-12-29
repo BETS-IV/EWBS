@@ -1,0 +1,14 @@
+<Animations>
+    <Animation name="EWBS_GroundPain_Retargeted" loop="false">
+        <File name="data/animations/khm/ewbs/groundpain.khm"/>
+    </Animation>
+    <Animation name="EWBS_NeckKnee_Retargeted" loop="false">
+        <File name="data/animations/khm/ewbs/neckknee.khm"/>
+    </Animation>
+    <Animation name="EWBS_Flail_Retargeted" loop="false">
+        <File name="data/animations/khm/ewbs/flail.khm"/>
+    </Animation>
+    <Animation name="EWBS_Roll_Retargeted" loop="false">
+        <File name="data/animations/khm/ewbs/roll.khm"/>
+    </Animation>
+</Animations>

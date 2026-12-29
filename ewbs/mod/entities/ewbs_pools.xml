@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Unique cosmetic templates; no stock entity or texture is overridden. -->
+<Entities>
+  <Entity name="EWBS Pool 01" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_pool_01.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+  <Entity name="EWBS Pool 02" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_pool_02.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+  <Entity name="EWBS Pool 03" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_pool_03.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+
+  <Entity name="EWBS Pool 04" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_pool_04.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+  <Entity name="EWBS Pool 05" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_pool_05.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+  <Entity name="EWBS Pool 06" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_pool_06.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+  <Entity name="EWBS Pool 07" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_pool_07.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+  <Entity name="EWBS Pool 08" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_pool_08.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+  <Entity name="EWBS Pool 09" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_pool_09.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+  <Entity name="EWBS Pool 10" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_pool_10.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+  <Entity name="EWBS Pool 11" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_pool_11.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+  <Entity name="EWBS Pool 12" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_pool_12.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+  <Entity name="EWBS Pool 13" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_pool_13.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+  <Entity name="EWBS Foot 01" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_foot_01.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+  <Entity name="EWBS Foot 02" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_foot_02.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+  <Entity name="EWBS Foot 03" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_foot_03.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+  <Entity name="EWBS Foot 04" type="BasicEntity" editorAutoHeight="false" initialHeight="0.022" hideInEditor="true">
+    <PhysicalParams solid="false"/>
+    <RenderObject3D model="data/models/environment/exterior/puddle_medium.khm" diffuseTex="data/textures/fx/ewbs_foot_04.dds" blendMode="normal" skipCastShadows="true" skipGOSSAO="true" skipSSAO="true"/>
+  </Entity>
+</Entities>
