@@ -1,0 +1,117 @@
+EWBS 0.5.3 — REGIONAL COLLISION AND REPEATABLE TESTS
+Author: Caught_You_Lackin/BET
+Door Kickers 2 v1.16 / dk2ml API 3 / Euphoria 1.4.0 companion
+=========================================================
+
+UPDATE FROM 0.5.1 (recommended):
+The already working 0.5.1 buildfix Euphoria companion is compatible; the
+bridge is still v2. Close the game, open PowerShell in this extracted folder:
+  powershell -ExecutionPolicy Bypass -File .\Update-EWBS.ps1 -GameDir 'F:\Steam\steamapps\common\DoorKickers2'
+This builds, symbol-verifies, backs up and installs only EWBS. It does not
+replace the Euphoria DLL. For a fresh install, use the two-DLL installer
+described below instead. Do not use an unmodified or 0.5.0 companion.
+
+NEW IN 0.5.3
+- Log 8 confirms the key was recognized and all four clips started. NeckKnee
+  and Roll strengths were reduced to roughly .01-.04 by the whole-body
+  limiter. That made successful playback look like nothing happened.
+- Collision limiting is now regional: torso, head/neck, each arm, each leg
+  and each set of fingers have separate smooth envelopes. Parent regions
+  are planned first, then the limbs. The last-resort exact per-frame
+  collision check remains, and the corpse root remains fixed. This may
+  still suppress individual motions when constrained by geometry.
+- The manual test key (whatever key you bound, e.g. F9) may start the next
+  clip on the SAME visible corpse after the previous animation finishes.
+  Automatic mode remains once per eligible corpse. Disable auto while
+  testing, press once, wait until the current clip finishes, then press
+  again. A press during playback waits up to five game seconds for an
+  eligible corpse, which can be the same one once its clip finishes.
+- Replay payload v4 records region curves and chronological nonoverlapping
+  repeat events. v1/v2/v3 events are still read using their original modes.
+- Log now includes group-by-group min/max strengths and repeat=1 for a
+  repeated test. Source assets, all four clips, blood effects, Euphoria
+  companion, author and existing key bindings remain unchanged.
+- Offline synthetic branched-skeleton test had substantially more motion
+  than the v0.5.2 whole-body limiter while all sampled floor/wall constraints
+  passed. Actual game appearance remains unverified.
+
+WHAT CHANGED
+- GroundPain (8.33 s), NeckKnee (1.63 s grounded section), Flail (4.77 s)
+  and Roll (0.77 s). Each contains 44 native KHM tracks at 30 Hz.
+  NeckKnee excludes the standing/kneeling part. Flail and Roll use their
+  original local rotational changes on a grounded pose, not an upright
+  animation. Roll is a brief grounded twist, not a full-body translation.
+  All are registered as separate XML names, no stock animations replaced.
+- The running Euphoria ragdoll supplies the actual settled pose. Automatic
+  clip selection weights local torso/limb similarity to each starting pose;
+  additive motion keeps the original pelvis position, bone offsets and
+  root. The motion blends in and returns to the same settled pose.
+  Strong mismatches reduce motion; clips can still vary on similar poses.
+- Contact collision approximation: capture floor and up to 15 nearby static
+  ragdoll contact planes. Test driven joints and bone midpoints against
+  original clearance. Reduce animation amplitude when a new pose would
+  worsen penetration; no forced lifting or relocation. Nearby walls no
+  longer automatically disqualify an otherwise eligible grounded corpse.
+  This is not full mesh/continuous collision, cannot fix pre-existing
+  ragdoll overlap, and furniture plane extents are approximated. Dynamic
+  obstacles and body-body collision are not handled.
+- Replay v4 stores regional smoothed strength curves; it also stores the chosen clip, strength, captured contact planes, initial
+  pose, entity ID and game time. Playback makes no new random decisions.
+  Old EWBS 0.5.0, 0.5.1 and 0.5.2 events remain readable in their legacy playback modes.
+  These changes do not affect replay blood, pools, footprints, trails,
+  mobility or other existing EWBS settings.
+- Animation remains enemy-only, local single-player, visible, truly settled,
+  near floor, once per eligible enemy. Automatic off by default for new
+  settings; the existing 0–100% chance (default 25%) is unchanged and
+  user-saved settings are retained. F8 manual test bypasses chance.
+- Author display changed in mod.xml and the native plugin manifest to
+  Caught_You_Lackin/BET. Upstream Euphoria author/license unchanged.
+
+FRESH INSTALL / COMPANION REINSTALL (close game first)
+1. Unzip this ZIP.
+2. Open Windows PowerShell in the extracted EWBS-0.5.3-source folder.
+3. The previous dk2ml.log showed your Euphoria plugin in:
+   F:\Steam\steamapps\workshop\content\1239080\3846600279
+   Use that folder if still correct; adjust GameDir to the actual game directory.
+4. Build both, symbol dry-run both, back up installed files, and install:
+   powershell -ExecutionPolicy Bypass -File .\Install-DeathAnimation.ps1 -GameDir 'F:\Steam\steamapps\common\DoorKickers2' -RagdollModDir 'F:\Steam\steamapps\workshop\content\1239080\3846600279'
+   For build/verify only, omit RagdollModDir and add -BuildOnly.
+   Do not enable a second Euphoria mod. The script replaces the DLL in the
+   explicitly specified EXISTING mod. It retains its mod.xml and settings.
+5. Enable EWBS and the existing Euphoria mod, restart the game.
+6. First check dk2ml.log:
+   "EWBS compatible pose bridge: ready"
+   "EWBS death animation bridge published"
+   Missing optional symbols disable the new feature, not existing blood.
+7. Leave automatic animation disabled for initial testing. Kill one enemy
+   in an open, flat area, wait for the ragdoll to fully stop, then press the bound test key (F8 by default).
+   Watch for movement and "EWBS death animation started" with clip name.
+   Successive successful manual tests (F8 or rebound key) cycle
+   GroundPain -> NeckKnee -> Flail -> Roll -> GroundPain. The same body may be tested again after its previous clip finishes.
+   The cycle persists across missions.
+   If nothing happens, check "EWBS death probe candidate" (settled/clearFloor/
+   visible) and "probe expired". Try another enemy on open ground.
+8. After the manual test works, turn Enable death animation ON and set
+   Death animation chance to 100% temporarily. Test several enemies. Pose-weighted selection should vary the clip.
+   Try flat ground, then beside walls and furniture. If movement is very
+   subtle, look for "EWBS death regional plan" in the log.
+   Set 0% and confirm no new automatic animations. Then use 25% or desired.
+9. Finish the mission, save/watch replay, and compare the same animation.
+   Check "EWBS death replay saved" and "EWBS death replay loaded".
+   Test restarting / seeking; send dk2ml.log and video if something fails.
+
+ROLLBACK
+Close game. Restore dk2_euphoria.dll from the backup path printed by the
+installer. Restore the backed-up ewbs folder (or reinstall EWBS 0.5.0 and its matching companion).
+Disabling death animation while using the companion is also supported.
+Existing Euphoria workshop settings are not changed.
+
+VALIDATION
+- Actual Blender retarget and KHM write/read checks passed for all four clips.
+- Portable playback tests: all four clips, weighted selection, floor/wall
+  clearance, deterministic replay, old replay backward compatibility,
+  malformed records, chance endpoints, exact final pose: PASS.
+- Both changed native adapters C++ syntax-checked. Windows MSVC compilation,
+  symbol dry run, live playback and visual collision need in-game testing.
+- No raw FBX, base game model, PDB or executable included. Converted KHM
+  and motion data are transformations of the user-provided clips.

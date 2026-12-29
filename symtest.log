@@ -1,0 +1,4 @@
+[01:00:20.466] [dk2ml] symbols loaded from F:\Steam\steamapps\common\DoorKickers2\DoorKickers2.pdb
+[01:00:20.702] [dk2ml] symbol index: 16666 names at 17288 addresses (235 ms)
+[01:00:20.933] [dk2ml] WARNING: GUI::Item::FindChild is 3 different functions (overloads?): 0x197F4058A70, 0x197F4058A20, 0x197F4058B20. ResolveSymbol returned 0x197F4058A70, which isn't guaranteed to be the one you mean: pass the decorated name (symtest --find shows it) to pick one.
+[01:00:20.934] [dk2ml] WARNING: _UNWIND_INFO::Flags is a bitfield: bits 3-7 of the storage at offset 0 (5 bits). GetFieldOffset gives only that offset: shift and mask the value yourself.
