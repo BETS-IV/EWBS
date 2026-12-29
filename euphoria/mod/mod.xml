@@ -1,0 +1,9 @@
+<Mod
+	title="Euphoria Ragdolls"
+	description="Physics-driven, Euphoria-style deaths and hit reactions. Characters can stumble, clutch wounds, brace against walls or furniture, and try to regain their balance as they fall. Adaptive reactions are on by default and can be switched off in the Modloader settings. Cosmetic and client-side only. Hits, AI and gameplay are unchanged. Requires the Door Kickers 2 Modloader (dk2ml)."
+	author="bananaDevMan"
+	tags="Other"
+	changeNotes="v1.4.0, tested on game version 115. New Adaptive reactions are enabled automatically, including on upgrades from v1.3. Characters can take recovery steps, drop to a knee, brace against furniture and transfer momentum to one another. Critical kills have a configurable 30% chance of going limp. Falls start more smoothly and bodies spin less near furniture."
+	languageMod=""
+	gameVersion="115"
+/>
